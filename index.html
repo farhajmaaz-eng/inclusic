@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inclusic - Communication the way it should be</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#000000',
+                            800: '#0a0a1a',
+                            700: '#0d0d2b',
+                            600: '#12123a',
+                            500: '#1a1a4e',
+                            400: '#222266',
+                        },
+                        accent: {
+                            blue: '#4f46e5',
+                            purple: '#7c3aed',
+                            glow: '#6366f1',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1a1a4e;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #222266;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .fade-in-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .fade-in-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .fade-in-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .fade-in-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        /* Glow effects */
+        .glow-blue {
+            box-shadow: 0 0 30px rgba(79, 70, 229, 0.3), 0 0 60px rgba(79, 70, 229, 0.1);
+        }
+
+        .glow-purple {
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.3), 0 0 60px rgba(124, 58, 237, 0.1);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Gradient backgrounds */
+        .gradient-dark {
+            background: linear-gradient(180deg, #000000 0%, #0a0a1a 100%);
+        }
+
+        .gradient-card {
+            background: linear-gradient(135deg, rgba(13, 13, 43, 0.8) 0%, rgba(18, 18, 58, 0.6) 100%);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+        }
+
+        .gradient-hero {
+            background: radial-gradient(ellipse at 50% 0%, rgba(79, 70, 229, 0.15) 0%, transparent 60%);
+        }
+
+        /* Butterfly logo */
+        .butterfly-logo {
+            width: 40px;
+            height: 40px;
+            position: relative;
+        }
+
+        .butterfly-wing {
+            position: absolute;
+            width: 16px;
+            height: 20px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom left;
+            animation: flutter 3s ease-in-out infinite;
+        }
+
+        .butterfly-wing.left {
+            left: 4px;
+            top: 4px;
+            transform: rotate(-30deg) scaleX(-1);
+        }
+
+        .butterfly-wing.right {
+            left: 20px;
+            top: 4px;
+            transform: rotate(30deg);
+        }
+
+        @keyframes flutter {
+            0%, 100% {
+                transform: rotate(-30deg) scaleX(-1);
+            }
+            50% {
+                transform: rotate(-20deg) scaleX(-1);
+            }
+        }
+
+        .butterfly-wing.right {
+            animation: flutter-right 3s ease-in-out infinite;
+        }
+
+        @keyframes flutter-right {
+            0%, 100% {
+                transform: rotate(30deg);
+            }
+            50% {
+                transform: rotate(20deg);
+            }
+        }
+
+        .butterfly-body {
+            position: absolute;
+            width: 2px;
+            height: 24px;
+            background: linear-gradient(180deg, #4f46e5, #7c3aed);
+            left: 19px;
+            top: 2px;
+            border-radius: 1px;
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Button hover effects */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        /* Feature card hover */
+        .feature-card {
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(79, 70, 229, 0.5);
+            box-shadow: 0 0 30px rgba(79, 70, 229, 0.2);
+        }
+
+        /* Product section animations */
+        .product-image {
+            position: relative;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.2) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .butterfly-logo {
+                width: 32px;
+                height: 32px;
+            }
+
+            .butterfly-wing {
+                width: 12px;
+                height: 16px;
+            }
+
+            .butterfly-wing.left {
+                left: 3px;
+                top: 3px;
+            }
+
+            .butterfly-wing.right {
+                left: 17px;
+                top: 3px;
+            }
+
+            .butterfly-body {
+                left: 15px;
+                top: 1px;
+                height: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="butterfly-logo mr-3">
+                    <div class="butterfly-wing left"></div>
+                    <div class="butterfly-wing right"></div>
+                    <div class="butterfly-body"></div>
+                </div>
+                <span class="text-xl font-semibold tracking-tight">Inclusic</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features" class="text-sm text-gray-300 hover:text-white transition-colors">Features</a>
+                <a href="#sign-to-speech" class="text-sm text-gray-300 hover:text-white transition-colors">Sign to Speech</a>
+                <a href="#speech-to-sign" class="text-sm text-gray-300 hover:text-white transition-colors">Speech to Sign</a>
+                <a href="#text-to-sign" class="text-sm text-gray-300 hover:text-white transition-colors">Text to Sign</a>
+                <a href="#contact" class="text-sm text-gray-300 hover:text-white transition-colors">Contact</a>
+            </div>
+            
+            <div class="hidden md:block">
+                <a href="#contact" class="btn-primary bg-accent-blue hover:bg-accent-purple text-white text-sm font-medium px-6 py-2.5 rounded-full transition-all duration-300">
+                    Get Started
+                </a>
+            </div>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-800/95 backdrop-blur-md border-t border-white/5">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#features" class="block text-sm text-gray-300 hover:text-white transition-colors py-2">Features</a>
+                <a href="#sign-to-speech" class="block text-sm text-gray-300 hover:text-white transition-colors py-2">Sign to Speech</a>
+                <a href="#speech-to-sign" class="block text-sm text-gray-300 hover:text-white transition-colors py-2">Speech to Sign</a>
+                <a href="#text-to-sign" class="block text-sm text-gray-300 hover:text-white transition-colors py-2">Text to Sign</a>
+                <a href="#contact" class="block text-sm text-gray-300 hover:text-white transition-colors py-2">Contact</a>
+                <a href="#contact" class="block btn-primary bg-accent-blue text-white text-sm font-medium px-6 py-2.5 rounded-full text-center mt-4">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center gradient-dark relative overflow-hidden">
+        <div class="absolute inset-0 gradient-hero"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+            <div class="fade-in">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.1] mb-8">
+                    Communication<br>
+                    <span class="text-glow bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent">
+                        the way it should be
+                    </span>
+                </h1>
+            </div>
+            
+            <div class="fade-in fade-in-delay-2">
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-12 leading-relaxed">
+                    Inclusic translates words into animated sign language and sign language into spoken words, making communication natural, instant, and accessible for everyone.
+                </p>
+            </div>
+            
+            <div class="fade-in fade-in-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact" class="btn-primary bg-accent-blue hover:bg-accent-purple text-white font-medium px-8 py-4 rounded-full transition-all duration-300 text-base">
+                    Get Started
+                </a>
+                <a href="#features" class="text-gray-300 hover:text-white font-medium px-8 py-4 rounded-full border border-white/10 hover:border-white/30 transition-all duration-300 text-base">
+                    Learn More
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-gray-500"></i>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-32 gradient-dark">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 fade-in">
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-6">
+                    Everything you need to<br>
+                    <span class="text-glow bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent">
+                        communicate freely
+                    </span>
+                </h2>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                    Inclusic breaks down barriers between spoken language, text, and sign language with powerful, intuitive features.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="feature-card gradient-card rounded-2xl p-8 fade-in fade-in-delay-1">
+                    <div class="w-12 h-12 rounded-xl bg-accent-blue/10 flex items-center justify-center mb-6">
+                        <i data-lucide="hand" class="w-6 h-6 text-accent-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Sign to Speech</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Your signs become spoken words instantly. Talk with anyone naturally.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card gradient-card rounded-2xl p-8 fade-in fade-in-delay-2">
+                    <div class="w-12 h-12 rounded-xl bg-accent-purple/10 flex items-center justify-center mb-6">
+                        <i data-lucide="mic" class="w-6 h-6 text-accent-purple"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Speech to Sign</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        When others speak, their words appear as sign language animation. Never miss a response.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card gradient-card rounded-2xl p-8 fade-in fade-in-delay-3">
+                    <div class="w-12 h-12 rounded-xl bg-accent-blue/10 flex items-center justify-center mb-6">
+                        <i data-lucide="type" class="w-6 h-6 text-accent-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Text to Sign</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Read any text as sign language animation. Messages, emails, and documents become fully accessible.
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card gradient-card rounded-2xl p-8 fade-in fade-in-delay-1">
+                    <div class="w-12 h-12 rounded-xl bg-accent-purple/10 flex items-center justify-center mb-6">
+                        <i data-lucide="zap" class="w-6 h-6 text-accent-purple"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Real Time Communication</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Conversations flow naturally with zero delay. No waiting, no awkward pauses, just connection.
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card gradient-card rounded-2xl p-8 fade-in fade-in-delay-2">
+                    <div class="w-12 h-12 rounded-xl bg-accent-blue/10 flex items-center justify-center mb-6">
+                        <i data-lucide="monitor-smartphone" class="w-6 h-6 text-accent-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Works Everywhere You Do</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Phone, tablet, or computer. Inclusic goes where you go. Communicate anywhere you have a camera.
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card gradient-card rounded-2xl p-8 fade-in fade-in-delay-3">
+                    <div class="w-12 h-12 rounded-xl bg-accent-purple/10 flex items-center justify-center mb-6">
+                        <i data-lucide="globe" class="w-6 h-6 text-accent-purple"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Multi-Language Support</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Supports Pakistani Sign Language (PSL) and American Sign Language (ASL) with English and Urdu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sign to Speech Section -->
+    <section id="sign-to-speech" class="py-32 gradient-dark relative overflow-hidden">
+        <div class="absolute top-1/2 right-0 w-1/2 h-1/2 bg-accent-blue/5 rounded-full filter blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-accent-blue/10 text-accent-blue text-sm font-medium mb-6">
+                        <i data-lucide="hand" class="w-4 h-4 mr-2"></i>
+                        Sign to Speech
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-6">
+                        Your signs become<br>
+                        <span class="text-glow bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent">
+                            spoken words
+                        </span>
+                    </h2>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">What it does</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                Inclusic uses advanced computer vision to recognize sign language gestures in real time and instantly converts them into natural spoken language.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Why it matters</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                Communicate effortlessly with anyone, anywhere, without needing an interpreter.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">Real world examples</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-blue mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Job interviews where you can present yourself confidently</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-blue mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Medical appointments where you can describe accurately</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-blue mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Classroom participation where your voice is heard equally</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-blue mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Social conversations that flow naturally</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in fade-in-delay-2 product-image">
+                    <div class="relative rounded-2xl overflow-hidden glow-blue">
+                        <img src="https://picsum.photos/seed/sign-to-speech/800/600.jpg" alt="Sign to Speech Feature" class="w-full h-auto">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speech to Sign Section -->
+    <section id="speech-to-sign" class="py-32 gradient-dark relative overflow-hidden">
+        <div class="absolute top-1/2 left-0 w-1/2 h-1/2 bg-accent-purple/5 rounded-full filter blur-3xl transform -translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1 fade-in fade-in-delay-2 product-image">
+                    <div class="relative rounded-2xl overflow-hidden glow-purple">
+                        <img src="https://picsum.photos/seed/speech-to-sign/800/600.jpg" alt="Speech to Sign Feature" class="w-full h-auto">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    </div>
+                </div>
+                
+                <div class="order-1 lg:order-2 fade-in">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-accent-purple/10 text-accent-purple text-sm font-medium mb-6">
+                        <i data-lucide="mic" class="w-4 h-4 mr-2"></i>
+                        Speech to Sign
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-6">
+                        Their words become<br>
+                        <span class="text-glow bg-gradient-to-r from-accent-purple to-accent-blue bg-clip-text text-transparent">
+                            your language
+                        </span>
+                    </h2>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">What it does</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                When someone speaks to you, Inclusic captures their words and transforms them into sign language animations that you can see and understand instantly.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Why it matters</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                Never miss what someone is saying. Receive every response in your preferred language.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">Real world examples</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-purple mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Professional meetings where you follow every discussion</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-purple mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Customer service interactions that are fully accessible</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-purple mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Educational lectures where learning is barrier-free</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-purple mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Family conversations where everyone connects</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Text to Sign Section -->
+    <section id="text-to-sign" class="py-32 gradient-dark relative overflow-hidden">
+        <div class="absolute top-1/2 right-0 w-1/2 h-1/2 bg-accent-blue/5 rounded-full filter blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-accent-blue/10 text-accent-blue text-sm font-medium mb-6">
+                        <i data-lucide="type" class="w-4 h-4 mr-2"></i>
+                        Text to Sign
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-6">
+                        Text transforms into<br>
+                        <span class="text-glow bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent">
+                            visual language
+                        </span>
+                    </h2>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">What it does</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                Text messages, emails, and written content are automatically converted into sign language animations with perfect accuracy and natural flow.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold mb-2">Why it matters</h3>
+                            <p class="text-gray-400 leading-relaxed">
+                                Access written information in your preferred visual language without struggling with text comprehension.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">Real world examples</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-blue mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Reading important emails and documents</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-blue mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Understanding workplace memos and instructions</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-blue mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Learning from online content and articles</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-accent-blue mr-3 mt-0.5 flex-shrink-0"></i>
+                                    <span class="text-gray-400">Staying connected through messaging apps</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in fade-in-delay-2 product-image">
+                    <div class="relative rounded-2xl overflow-hidden glow-blue">
+                        <img src="https://picsum.photos/seed/text-to-sign/800/600.jpg" alt="Text to Sign Feature" class="w-full h-auto">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 gradient-dark relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-accent-blue/5 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-5xl font-semibold tracking-tight mb-6">
+                    Get in <span class="text-glow bg-gradient-to-r from-accent-blue to-accent-purple bg-clip-text text-transparent">touch</span>
+                </h2>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                    We'd love to hear from you. Whether you have a question, need support, or want to explore partnership opportunities.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- General Inquiries -->
+                <div class="feature-card gradient-card rounded-2xl p-8 text-center fade-in fade-in-delay-1">
+                    <div class="w-16 h-16 rounded-full bg-accent-blue/10 flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="message-circle" class="w-8 h-8 text-accent-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Contact</h3>
+                    <p class="text-gray-400 text-sm mb-4">Get in touch</p>
+                    <a href="mailto:contact@inclusic.com" class="text-accent-blue hover:text-accent-purple transition-colors">
+                        contact@inclusic.com
+                    </a>
+                </div>
+                
+                <!-- Support -->
+                <div class="feature-card gradient-card rounded-2xl p-8 text-center fade-in fade-in-delay-2">
+                    <div class="w-16 h-16 rounded-full bg-accent-purple/10 flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="headphones" class="w-8 h-8 text-accent-purple"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Support</h3>
+                    <p class="text-gray-400 text-sm mb-4">We're here to help</p>
+                    <a href="mailto:support@inclusic.com" class="text-accent-purple hover:text-accent-blue transition-colors">
+                        support@inclusic.com
+                    </a>
+                </div>
+                
+                <!-- Partnerships -->
+                <div class="feature-card gradient-card rounded-2xl p-8 text-center fade-in fade-in-delay-3">
+                    <div class="w-16 h-16 rounded-full bg-accent-blue/10 flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="handshake" class="w-8 h-8 text-accent-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Partner with us</h3>
+                    <p class="text-gray-400 text-sm mb-4">Let's work together</p>
+                    <a href="mailto:partners@inclusic.com" class="text-accent-blue hover:text-accent-purple transition-colors">
+                        partners@inclusic.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 gradient-dark">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center mb-6 md:mb-0">
+                    <div class="butterfly-logo mr-3">
+                        <div class="butterfly-wing left"></div>
+                        <div class="butterfly-wing right"></div>
+                        <div class="butterfly-body"></div>
+                    </div>
+                    <span class="text-lg font-semibold tracking-tight">Inclusic</span>
+                </div>
+                
+                <div class="flex items-center space-x-8 mb-6 md:mb-0">
+                    <a href="#features" class="text-sm text-gray-400 hover:text-white transition-colors">Features</a>
+                    <a href="#sign-to-speech" class="text-sm text-gray-400 hover:text-white transition-colors">Sign to Speech</a>
+                    <a href="#speech-to-sign" class="text-sm text-gray-400 hover:text-white transition-colors">Speech to Sign</a>
+                    <a href="#text-to-sign" class="text-sm text-gray-400 hover:text-white transition-colors">Text to Sign</a>
+                </div>
+                
+                <p class="text-sm text-gray-500">
+                    © 2023 Inclusic. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar background on scroll
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-black/90');
+                navbar.classList.remove('bg-black/80');
+            } else {
+                navbar.classList.remove('bg-black/90');
+                navbar.classList.add('bg-black/80');
+            }
+        });
+    </script>
+</body>
+</html>
